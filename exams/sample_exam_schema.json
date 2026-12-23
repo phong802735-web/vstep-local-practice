@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "id": "sample_exam_schema",
+    "title": "Đề minh họa lược đồ VSTEP (Dữ liệu giả định)",
+    "description": "Tệp mẫu tối giản chỉ dùng để minh họa cấu trúc JSON 4 kỹ năng mà ứng dụng hỗ trợ."
+  },
+  "listening": {
+    "time_limit_sec": 2400,
+    "audio_file": "",
+    "parts": [
+      {
+        "part_number": 1,
+        "title": "Part 1: Short Announcements",
+        "questions": [
+          {
+            "id": "L1",
+            "question": "Sample listening question 1?",
+            "options": {
+              "A": "Option A",
+              "B": "Option B",
+              "C": "Option C",
+              "D": "Option D"
+            },
+            "answer": "A",
+            "explanation": "Sample explanation for question L1."
+          }
+        ]
+      },
+      {
+        "part_number": 2,
+        "title": "Part 2: Conversations",
+        "questions": [
+          {
+            "id": "L2",
+            "question": "Sample listening question 2?",
+            "options": {
+              "A": "Option A",
+              "B": "Option B",
+              "C": "Option C",
+              "D": "Option D"
+            },
+            "answer": "B",
+            "explanation": "Sample explanation for question L2."
+          }
+        ]
+      },
+      {
+        "part_number": 3,
+        "title": "Part 3: Lectures",
+        "questions": [
+          {
+            "id": "L3",
+            "question": "Sample listening question 3?",
+            "options": {
+              "A": "Option A",
+              "B": "Option B",
+              "C": "Option C",
+              "D": "Option D"
+            },
+            "answer": "C",
+            "explanation": "Sample explanation for question L3."
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "time_limit_sec": 3600,
+    "passages": [
+      {
+        "id": "R_P1",
+        "title": "Passage 1: Sample Topic",
+        "content": "This is a placeholder reading passage used solely to demonstrate the required JSON schema.",
+        "questions": [
+          {
+            "id": "R1",
+            "question": "Sample reading question?",
+            "options": {
+              "A": "Choice A",
+              "B": "Choice B",
+              "C": "Choice C",
+              "D": "Choice D"
+            },
+            "answer": "A",
+            "explanation": "Sample explanation for question R1."
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "time_limit_sec": 3600,
+    "task1": {
+      "prompt": "Sample Task 1 prompt: write a short reply email to a friend.",
+      "min_words": 120,
+      "weight": 0.333
+    },
+    "task2": {
+      "prompt": "Sample Task 2 prompt: write an essay discussing both views and giving your opinion.",
+      "min_words": 250,
+      "weight": 0.667
+    }
+  },
+  "speaking": {
+    "time_limit_sec": 720,
+    "part1": {
+      "prep_sec": 0,
+      "speak_sec": 180,
+      "topics": [
+        {
+          "topic": "Sample Topic 1",
+          "questions": [
+            "Sample question 1A?",
+            "Sample question 1B?"
+          ]
+        },
+        {
+          "topic": "Sample Topic 2",
+          "questions": [
+            "Sample question 2A?",
+            "Sample question 2B?"
+          ]
+        }
+      ]
+    },
+    "part2": {
+      "prep_sec": 60,
+      "speak_sec": 180,
+      "situation": "Sample situation description for Part 2.",
+      "options": [
+        "Option 1",
+        "Option 2",
+        "Option 3"
+      ]
+    },
+    "part3": {
+      "prep_sec": 60,
+      "speak_sec": 240,
+      "topic": "Sample topic statement for Part 3.",
+      "mindmap_points": [
+        "Point 1",
+        "Point 2",
+        "Point 3",
+        "Your own idea"
+      ],
+      "follow_up_questions": []
+    }
+  }
+}

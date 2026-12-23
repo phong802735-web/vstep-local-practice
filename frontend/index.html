@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng luyện thi VSTEP</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <div>
+        <h1>Phòng luyện thi VSTEP</h1>
+        <p class="subtitle">Luyện tập 4 kỹ năng theo định dạng máy tính · Chấm điểm &amp; nhận xét tự động</p>
+      </div>
+      <div id="session-bar" class="session-bar hidden">
+        <div class="session-info">
+          <strong id="session-user-name"></strong>
+          <span id="session-user-meta" class="session-meta"></span>
+        </div>
+        <div id="session-quota-wrap" class="quota-wrap">
+          <div id="session-quota" class="quota-pill"></div>
+          <div id="session-quota-note" class="quota-note hidden"></div>
+        </div>
+        <a id="admin-link" href="/admin.html" class="btn-link btn-link-outline hidden">Quản trị</a>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MÀN HÌNH XIN THAM GIA (CHẾ ĐỘ NHÓM) -->
+  <section id="auth-gate" class="gate-wrap hidden" aria-labelledby="auth-gate-title">
+    <div class="card gate-card">
+      <h2 id="auth-gate-title">Đăng ký tham gia phòng thi nhóm</h2>
+      <p class="muted">Nhập Họ tên và MSSV để gửi yêu cầu. Quản trị viên sẽ kiểm duyệt thủ công trước khi mở đề thi.</p>
+      <div id="auth-alert" class="alert-box hidden"></div>
+      <form id="auth-request-form" class="settings-form">
+        <div class="form-row">
+          <label for="auth-full-name">Họ và tên</label>
+          <input id="auth-full-name" type="text" minlength="2" maxlength="80" placeholder="Ví dụ: Nguyễn Văn A" required />
+        </div>
+        <div class="form-row">
+          <label for="auth-student-id">MSSV</label>
+          <input id="auth-student-id" type="text" minlength="2" maxlength="30" placeholder="Ví dụ: SV001" required />
+        </div>
+        <div class="actions">
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary">Gửi yêu cầu tham gia</button>
+          <a href="/admin.html" class="btn-link btn-link-outline">Trang quản trị viên</a>
+        </div>
+      </form>
+      <p id="auth-capacity-info" class="muted" style="margin-top: 12px; font-size: 0.86rem;"></p>
+    </div>
+  </section>
+
+  <!-- PHÒNG CHỜ DUYỆT TAY (CHẾ ĐỘ NHÓM) -->
+  <section id="pending-gate" class="gate-wrap hidden" aria-labelledby="pending-gate-title">
+    <div class="card gate-card center-text">
+      <h2 id="pending-gate-title">Đang chờ quản trị viên duyệt</h2>
+      <p class="muted" id="pending-user-label"></p>
+      <div class="verification-box">
+        <div class="verification-label">Mã đối chiếu 4 chữ số</div>
+        <div id="verification-code-display" class="verification-code">----</div>
+      </div>
+      <p class="muted">Gửi mã 4 số này cho quản trị viên để xác nhận đúng người. Trang sẽ tự động mở ngay khi được duyệt.</p>
+      <div class="actions center-actions">
+        <button id="pending-cancel-btn" type="button" class="btn btn-secondary">Hủy / Đăng xuất</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIAO DIỆN CHÍNH -->
+  <main id="main-app" class="container hidden">
+    <section class="card" aria-labelledby="exams-heading">
+      <div class="card-header">
+        <h2 id="exams-heading">Danh sách đề thi</h2>
+        <span id="exam-count" class="badge">Đang tải...</span>
+      </div>
+      <div id="exam-list" class="exam-list">
+        <p class="muted">Đang tải danh sách đề thi từ máy chủ...</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="history-heading">
+      <div class="card-header">
+        <h2 id="history-heading">Lịch sử bài đã nộp</h2>
+        <span id="history-count" class="badge">Đang tải...</span>
+      </div>
+      <div id="history-list" class="history-list">
+        <p class="muted">Đang tải lịch sử bài nộp...</p>
+      </div>
+    </section>
+
+    <section id="import-card" class="card hidden" aria-labelledby="import-heading">
+      <div class="card-header">
+        <h2 id="import-heading">Nhập đề thi mới (Admin)</h2>
+        <span id="import-status" class="status-text"></span>
+      </div>
+      <div class="settings-form">
+        <div class="form-row">
+          <label for="import-exam-file">Tệp đề thi JSON (<code>exams/*.json</code>)</label>
+          <input id="import-exam-file" type="file" accept=".json,application/json" />
+        </div>
+        <div class="actions">
+          <button type="button" id="import-exam-btn" class="btn btn-primary">Nhập đề thi</button>
+        </div>
+        <hr class="divider" />
+        <div class="form-row">
+          <label for="upload-audio-file">Tải lên âm thanh đề thi (<code>exams/audio/</code>)</label>
+          <input id="upload-audio-file" type="file" accept=".wav,.mp3,.webm,.ogg,audio/*" />
+        </div>
+        <div class="actions">
+          <button type="button" id="upload-audio-btn" class="btn btn-secondary">Tải lên audio</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings-card" class="card" aria-labelledby="settings-heading">
+      <div class="card-header">
+        <h2 id="settings-heading">Cài đặt AI</h2>
+        <span id="settings-status" class="status-text"></span>
+      </div>
+
+      <form id="settings-form" class="settings-form">
+        <div class="form-row">
+          <label for="provider">Nhà cung cấp (provider)</label>
+          <select id="provider" name="provider">
+            <option value="ollama">ollama (Cục bộ)</option>
+            <option value="openai_compatible">openai_compatible</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="base_url">Địa chỉ API (base_url)</label>
+          <input id="base_url" name="base_url" type="url" placeholder="http://localhost:11434" required />
+        </div>
+
+        <div class="form-row">
+          <label for="api_key">Khóa API (api_key)</label>
+          <input id="api_key" name="api_key" type="password" placeholder="Để trống nếu dùng Ollama cục bộ" />
+        </div>
+
+        <div class="form-row">
+          <label for="model_name">Tên mô hình LLM (model_name)</label>
+          <input id="model_name" name="model_name" type="text" placeholder="qwen2.5:7b" required />
+        </div>
+
+        <div class="form-row">
+          <label for="whisper_model">Mô hình chép lời Speaking CPU (whisper_model)</label>
+          <select id="whisper_model" name="whisper_model">
+            <option value="base.en">base.en (~150MB, nhanh trên CPU)</option>
+            <option value="small.en">small.en (chính xác hơn, chậm hơn)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="num_thread">Số luồng CPU (num_thread)</label>
+          <input id="num_thread" name="num_thread" type="number" min="1" max="256" required />
+        </div>
+
+        <div class="form-row checkbox-row">
+          <input id="force_cpu" name="force_cpu" type="checkbox" />
+          <label for="force_cpu">Bắt buộc chạy bằng CPU (force_cpu → num_gpu: 0)</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="save-btn" class="btn btn-primary">Lưu cấu hình</button>
+          <button type="button" id="test-btn" class="btn btn-secondary">Kiểm tra kết nối AI</button>
+        </div>
+      </form>
+
+      <div id="test-result" class="test-result hidden" role="status" aria-live="polite">
+        <div class="test-result-header">
+          <strong id="test-result-title">Kết quả kiểm tra</strong>
+          <span id="test-elapsed" class="badge"></span>
+        </div>
+        <pre id="test-result-body"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

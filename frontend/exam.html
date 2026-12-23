@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng luyện thi VSTEP</title>
+  <link rel="stylesheet" href="/exam.css" />
+</head>
+<body>
+  <header id="exam-topbar" class="topbar">
+    <div class="topbar-left">
+      <a href="/" class="home-link" title="Quay về trang chủ">&larr; Trang chủ</a>
+      <div class="exam-title-group">
+        <strong id="exam-title">Đang tải đề thi...</strong>
+        <span id="skill-badge" class="skill-badge">Khởi tạo</span>
+      </div>
+    </div>
+
+    <div id="skill-steps" class="skill-steps" aria-label="Tiến trình các kỹ năng"></div>
+
+    <div class="topbar-right">
+      <div id="timer-box" class="timer-box">
+        <span class="timer-label">Thời gian còn lại</span>
+        <span id="timer-display" class="timer-display">--:--</span>
+      </div>
+      <button id="primary-action-btn" type="button" class="btn btn-primary">Hoàn thành phần</button>
+    </div>
+  </header>
+
+  <main id="exam-main" class="exam-main">
+    <div id="loading-view" class="panel center-panel">
+      <p>Đang tải dữ liệu đề thi...</p>
+    </div>
+
+    <div id="error-view" class="panel center-panel hidden">
+      <h2>Không thể mở phòng thi</h2>
+      <p id="error-message" class="muted"></p>
+      <a href="/" class="btn btn-secondary">Quay về trang chủ</a>
+    </div>
+
+    <!-- KỸ NĂNG NGHE -->
+    <section id="section-listening" class="skill-section hidden" aria-label="Kỹ năng Nghe">
+      <div class="audio-bar">
+        <audio id="listening-audio" preload="auto"></audio>
+        <button id="start-audio-btn" type="button" class="btn btn-primary">Bắt đầu nghe</button>
+        <div class="audio-progress-wrap">
+          <div class="progress-track" aria-label="Tiến độ âm thanh (chỉ đọc)">
+            <div id="audio-progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="audio-meta">
+            <span id="audio-status">Chưa phát — chỉ được nghe đúng 1 lần, không tua, không tạm dừng.</span>
+            <span id="audio-time">00:00 / 00:00</span>
+          </div>
+        </div>
+        <label class="volume-control" for="audio-volume">
+          <span>Âm lượng</span>
+          <input id="audio-volume" type="range" min="0" max="1" step="0.05" value="1" />
+        </label>
+      </div>
+
+      <div id="listening-parts" class="parts-container"></div>
+    </section>
+
+    <!-- KỸ NĂNG ĐỌC (SPLIT-SCREEN) -->
+    <section id="section-reading" class="skill-section hidden" aria-label="Kỹ năng Đọc">
+      <div class="reading-toolbar">
+        <div id="passage-tabs" class="passage-tabs"></div>
+        <div id="reading-qmap" class="qmap" aria-label="Bảng đánh dấu câu hỏi Đọc"></div>
+      </div>
+      <div class="split-screen">
+        <article id="reading-passage-pane" class="split-pane passage-pane">
+          <h2 id="passage-title"></h2>
+          <div id="passage-content" class="passage-content"></div>
+        </article>
+        <div id="reading-questions-pane" class="split-pane questions-pane"></div>
+      </div>
+    </section>
+
+    <!-- KỸ NĂNG VIẾT -->
+    <section id="section-writing" class="skill-section hidden" aria-label="Kỹ năng Viết">
+      <div class="writing-tabs">
+        <button type="button" class="tab-btn active" data-task="task1">Task 1 (Viết thư)</button>
+        <button type="button" class="tab-btn" data-task="task2">Task 2 (Viết luận)</button>
+        <span id="draft-status" class="draft-status">Tự động lưu nháp vào trình duyệt</span>
+      </div>
+
+      <div id="writing-task1" class="writing-pane">
+        <div class="prompt-card">
+          <div class="prompt-meta">
+            <span class="meta-chip" id="task1-min-words">Tối thiểu: 120 từ</span>
+            <span class="meta-chip" id="task1-weight">Tỷ trọng: 33.3%</span>
+          </div>
+          <p id="task1-prompt" class="prompt-text"></p>
+        </div>
+        <div class="editor-header">
+          <label for="task1-editor">Bài làm Task 1</label>
+          <span id="task1-wordcount" class="word-count">0 / 120 từ</span>
+        </div>
+        <textarea
+          id="task1-editor"
+          class="writing-editor"
+          placeholder="Nhập bài viết Task 1 tại đây..."
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+        ></textarea>
+      </div>
+
+      <div id="writing-task2" class="writing-pane hidden">
+        <div class="prompt-card">
+          <div class="prompt-meta">
+            <span class="meta-chip" id="task2-min-words">Tối thiểu: 250 từ</span>
+            <span class="meta-chip" id="task2-weight">Tỷ trọng: 66.7%</span>
+          </div>
+          <p id="task2-prompt" class="prompt-text"></p>
+        </div>
+        <div class="editor-header">
+          <label for="task2-editor">Bài làm Task 2</label>
+          <span id="task2-wordcount" class="word-count">0 / 250 từ</span>
+        </div>
+        <textarea
+          id="task2-editor"
+          class="writing-editor"
+          placeholder="Nhập bài viết Task 2 tại đây..."
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- KỸ NĂNG NÓI -->
+    <section id="section-speaking" class="skill-section hidden" aria-label="Kỹ năng Nói">
+      <div class="speaking-nav">
+        <div id="speaking-tabs" class="passage-tabs">
+          <button type="button" class="tab-btn active" data-spart="part1">Part 1</button>
+          <button type="button" class="tab-btn" data-spart="part2">Part 2</button>
+          <button type="button" class="tab-btn" data-spart="part3">Part 3</button>
+        </div>
+        <div class="speaking-phase-bar">
+          <span id="speaking-phase-label" class="phase-pill">Sẵn sàng</span>
+          <span id="speaking-phase-timer" class="phase-timer">00:00</span>
+          <button id="speaking-start-btn" type="button" class="btn btn-primary">Bắt đầu phần này</button>
+          <button id="speaking-skip-btn" type="button" class="btn btn-secondary">Bỏ qua chuẩn bị / Kết thúc phần sớm</button>
+        </div>
+      </div>
+
+      <div id="speaking-card" class="speaking-card"></div>
+
+      <div class="recording-panel">
+        <div class="recording-status-row">
+          <span id="rec-dot" class="rec-dot hidden"></span>
+          <span id="rec-status-text">Chưa ghi âm phần này.</span>
+        </div>
+        <div class="recording-actions">
+          <button id="manual-rec-btn" type="button" class="btn btn-secondary">Ghi âm thủ công</button>
+          <label class="btn btn-outline upload-label">
+            Tải lên tệp ghi âm (.wav/.mp3/.webm)
+            <input id="speaking-upload-input" type="file" accept=".wav,.mp3,.webm,.ogg,audio/*" class="hidden" />
+          </label>
+        </div>
+        <div id="speaking-preview-wrap" class="preview-wrap hidden">
+          <span id="speaking-preview-label" class="muted">Bản ghi âm đã lưu cho phần hiện tại:</span>
+          <audio id="speaking-preview-audio" controls></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- KẾT QUẢ BÀI NỘP -->
+    <section id="section-results" class="skill-section hidden" aria-label="Kết quả bài nộp">
+      <div class="results-header">
+        <div>
+          <h2>Kết quả bài nộp</h2>
+          <p id="results-meta" class="muted"></p>
+        </div>
+        <a href="/" class="btn btn-secondary">Quay về trang chủ</a>
+      </div>
+
+      <div id="score-cards" class="score-cards"></div>
+      <p class="score-note">
+        * Lưu ý: Điểm Nghe và Đọc được quy đổi tuyến tính tham khảo sang thang 10 và làm tròn đến 0.5
+        (<code>round((correct / total * 10) * 2) / 2</code>).
+      </p>
+
+      <div id="review-listening" class="review-block hidden"></div>
+      <div id="review-reading" class="review-block hidden"></div>
+      <div id="review-writing" class="review-block hidden"></div>
+      <div id="review-speaking" class="review-block hidden"></div>
+    </section>
+  </main>
+
+  <script src="/exam.js"></script>
+</body>
+</html>

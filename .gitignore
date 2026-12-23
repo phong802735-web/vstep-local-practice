@@ -1,0 +1,28 @@
+# Python virtual environment & cache
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment & secrets
+.env
+data/sessions.json
+data/settings.json
+
+# User submissions & recordings
+data/submissions/*
+!data/.gitkeep
+!data/submissions/.gitkeep
+
+# Private/real exams (chỉ giữ lại tệp minh họa lược đồ)
+exams/*
+!exams/sample_exam_schema.json
+
+# Audio, video & logs
+*.mp3
+*.wav
+*.webm
+*.ogg
+*.log
+*.tmp
+.DS_Store

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị — Phòng luyện thi VSTEP</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <div>
+        <h1>Bảng điều khiển quản trị viên</h1>
+        <p class="subtitle">Kiểm duyệt thủ công, giám sát hàng đợi AI và bảo vệ tài nguyên máy lab</p>
+      </div>
+      <div class="session-bar">
+        <a href="/" class="btn-link btn-link-outline">&larr; Về trang chủ</a>
+        <button id="admin-logout-btn" type="button" class="btn btn-secondary btn-sm hidden">Đăng xuất Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="admin-login-section" class="gate-wrap">
+    <div class="card gate-card">
+      <h2>Đăng nhập Quản trị viên</h2>
+      <p class="muted">Nhập mật khẩu đã cấu hình qua biến môi trường <code>VSTEP_ADMIN_PASSWORD</code>.</p>
+      <div id="admin-login-error" class="alert-box hidden"></div>
+      <form id="admin-login-form" class="settings-form">
+        <div class="form-row">
+          <label for="admin-password">Mật khẩu Admin</label>
+          <input id="admin-password" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="actions">
+          <button type="submit" id="admin-login-btn" class="btn btn-primary">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main id="admin-dashboard" class="container hidden">
+    <section class="stats-grid" aria-label="Trạng thái máy lab">
+      <div class="stat-card">
+        <div class="stat-label">Học viên hoạt động (20 phút)</div>
+        <div id="stat-active" class="stat-value">—</div>
+        <div class="stat-sub">Trần đồng thời VSTEP_MAX_ACTIVE_USERS</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hàng đợi AI tuần tự</div>
+        <div id="stat-queue" class="stat-value">0 chạy • 0 chờ</div>
+        <div id="stat-queue-detail" class="stat-sub">Không có tác vụ đang chạy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Dung lượng bài nộp</div>
+        <div id="stat-storage" class="stat-value">0 MB</div>
+        <div id="stat-storage-sub" class="stat-sub">Giới hạn 5 GB</div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="pending-heading">
+      <div class="card-header">
+        <h2 id="pending-heading">Danh sách chờ duyệt (Pending)</h2>
+        <span id="pending-count" class="badge">0 yêu cầu</span>
+      </div>
+      <div id="pending-list"><p class="muted">Không có yêu cầu chờ duyệt.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="approved-heading">
+      <div class="card-header">
+        <h2 id="approved-heading">Danh sách đã duyệt (Approved)</h2>
+        <span id="approved-count" class="badge">0 phiên</span>
+      </div>
+      <div id="approved-list"><p class="muted">Chưa có học viên nào được duyệt.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="inactive-heading">
+      <div class="card-header">
+        <h2 id="inactive-heading">Đã từ chối / Thu hồi</h2>
+        <span id="inactive-count" class="badge">0 phiên</span>
+      </div>
+      <div id="inactive-list"><p class="muted">Chưa có phiên nào.</p></div>
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
