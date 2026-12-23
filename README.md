@@ -1,6 +1,6 @@
 # Phòng luyện thi VSTEP (Mã nguồn mở, chạy cục bộ)
 
-Ứng dụng mô phỏng phòng thi VSTEP 4 kỹ năng (Nghe, Đọc, Viết, Nói) chạy hoàn toàn trên máy cá nhân hoặc máy chủ với **100% suy luận CPU**.
+Ứng dụng mô phỏng phòng thi VSTEP 4 kỹ năng (Nghe, Đọc, Viết, Nói) chạy hoàn toàn trên máy cá nhân hoặc máy chủ với **100% suy luận CPU**. Đáp ứng nhu cầu rèn luyện cá nhân hoặc nhóm nhỏ.
 
 ## Kiến trúc chính
 - **Backend:** FastAPI (`backend/`), tự động chấm trắc nghiệm Nghe/Đọc, lưu bài nộp nguyên tử (`data/submissions/`), quản lý hàng đợi chấm AI tuần tự (`Semaphore=1`) và chế độ nhóm kín có kiểm duyệt thủ công (`/admin.html`).
@@ -79,4 +79,4 @@
 ## Hạn chế đã biết
 - Điểm và nhận xét từ mô hình cục bộ `qwen2.5:7b` **chỉ mang tính tham khảo** (có thể hơi khắt khe ở tiêu chí Grammar hoặc đôi khi bắt nhầm cặp từ đồng nghĩa tương đương dù đã có bộ lọc hậu kỳ).
 - `faster-whisper` có thể nghe nhầm các từ phát âm mờ, dính từ hoặc bị nhiễu micro; danh sách từ độ tin cậy thấp chỉ là chỉ báo gián tiếp, không thay thế đánh giá phát âm trực tiếp của giáo viên.
-- Tốc độ chấm Writing/Speaking trên CPU (`num_thread: 4`) có thể mất vài phút cho mỗi bài, do đó ứng dụng mặc định dùng hàng đợi tuần tự và read timeout `900s`.
+- Tốc độ chấm Writing/Speaking trên CPU (`num_thread: 4`) có thể mất vài phút cho mỗi bài ( có thể điều chỉnh lại nếu máy tính đủ mạnh ), do đó ứng dụng mặc định dùng hàng đợi tuần tự và read timeout `900s`.
