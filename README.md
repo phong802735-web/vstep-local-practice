@@ -1,6 +1,6 @@
 # Phòng luyện thi VSTEP (Mã nguồn mở, chạy cục bộ)
 
-Ứng dụng mô phỏng phòng thi VSTEP 4 kỹ năng (Nghe, Đọc, Viết, Nói) chạy hoàn toàn trên máy cá nhân hoặc máy lab với **100% suy luận CPU**.
+Ứng dụng mô phỏng phòng thi VSTEP 4 kỹ năng (Nghe, Đọc, Viết, Nói) chạy hoàn toàn trên máy cá nhân hoặc máy chủ với **100% suy luận CPU**.
 
 ## Kiến trúc chính
 - **Backend:** FastAPI (`backend/`), tự động chấm trắc nghiệm Nghe/Đọc, lưu bài nộp nguyên tử (`data/submissions/`), quản lý hàng đợi chấm AI tuần tự (`Semaphore=1`) và chế độ nhóm kín có kiểm duyệt thủ công (`/admin.html`).
